@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No PoE2 on YouTube</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <img class="logo" src="../icons/icon128.png" alt="" width="44" height="44">
+        <div class="headings">
+          <h1>No PoE2</h1>
+          <p data-i18n="popup.subtitle">фильтр для YouTube</p>
+        </div>
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      </header>
+
+      <div class="language-row">
+        <label for="language" data-i18n="popup.language">Язык</label>
+        <select id="language">
+          <option value="auto" data-i18n="popup.languageAuto">Авто</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <section class="toggle-card" aria-labelledby="toggle-label">
+        <div class="toggle-copy">
+          <div id="toggle-label" class="toggle-title" data-i18n="popup.hide">Скрывать PoE 2</div>
+          <div class="toggle-subtitle" data-i18n="popup.hideHint">Path of Exile 2</div>
+        </div>
+        <label class="switch">
+          <input id="enabled" type="checkbox" role="switch" aria-labelledby="toggle-label">
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section class="toggle-card toggle-card-secondary" aria-labelledby="deep-scan-label">
+        <div class="toggle-copy">
+          <div id="deep-scan-label" class="toggle-title" data-i18n="popup.deep">Глубокий поиск</div>
+          <div class="toggle-subtitle" data-i18n="popup.deepHint">описание, теги, ИИ-конспект</div>
+        </div>
+        <label class="switch">
+          <input id="deep-scan" type="checkbox" role="switch" aria-labelledby="deep-scan-label">
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section class="stats" aria-live="polite">
+        <div id="hidden-count" class="stats-number">—</div>
+        <div id="stats-label" class="stats-label" data-i18n="popup.checking">проверяем страницу…</div>
+      </section>
+
+      <button id="rescan" class="rescan" type="button" data-i18n="popup.rescan" disabled>Пересканировать страницу</button>
+
+      <button id="history" class="history-button" type="button">
+        <span data-i18n="popup.historyButton">Какие видео скрыты</span>
+        <span id="history-count" class="history-count">0</span>
+      </button>
+
+      <p class="note" data-i18n-html="popup.note">
+        Фильтр ищет <strong>Path of Exile 2</strong> в названиях, каналах, описании
+        и метаданных видео. <strong>Path of Exile 1</strong> остаётся видимым.
+      </p>
+
+      <footer class="footer">
+        <span>v<span id="version">—</span></span>
+        <span data-i18n="popup.local">всё работает локально</span>
+      </footer>
+    </main>
+
+    <script src="../i18n.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

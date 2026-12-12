@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Popup tests</title>
+    <link rel="stylesheet" href="../popup/popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <span id="status-dot" class="status-dot"></span>
+      <input id="enabled" type="checkbox">
+      <input id="deep-scan" type="checkbox">
+      <select id="language">
+        <option value="auto">Авто</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+      <div id="hidden-count">—</div>
+      <div id="stats-label"></div>
+      <button id="rescan" type="button" disabled></button>
+      <button id="history" type="button"><span id="history-count">0</span></button>
+      <span id="version"></span>
+    </main>
+
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <script src="popup.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../popup/popup.js"></script>
+    <script src="popup.test.js"></script>
+  </body>
+</html>

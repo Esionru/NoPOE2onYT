@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "No PoE2 on YouTube",
+  "short_name": "No PoE2",
+  "version": "1.4.0",
+  "description": "Скрывает видео, Shorts, стримы и рекомендации про Path of Exile 2 на YouTube. Контент по Path of Exile 1 остаётся.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "No PoE2 on YouTube",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["i18n.js", "detector.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

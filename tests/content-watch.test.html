@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Watch block tests</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      #player-container { position: relative; height: 300px; background: #111; }
+      video { width: 100%; height: 100%; }
+      ytd-watch-metadata, ytd-structured-description-content-renderer, yt-card-view-model { display: block; margin: 10px 0; }
+    </style>
+    <script>
+      try {
+        history.replaceState(null, '', '/watch?v=watch123456');
+      } catch (error) {
+        document.documentElement.dataset.navError = String(error);
+      }
+    </script>
+  </head>
+  <body>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <div id="player-container">
+      <video id="watch-video"></video>
+    </div>
+
+    <ytd-watch-metadata>
+      <div id="title"><h1>Neutral live stream title</h1></div>
+      <div id="owner">
+        <ytd-channel-name><a id="channel-name" href="/@test">Test Channel</a></ytd-channel-name>
+      </div>
+    </ytd-watch-metadata>
+
+    <ytd-structured-description-content-renderer>
+      <ytd-item-section-renderer>
+        <div>
+          <yt-card-view-model>
+            <div>Игра</div>
+            <div>Path of Exile 2</div>
+            <div>2024</div>
+          </yt-card-view-model>
+        </div>
+      </ytd-item-section-renderer>
+    </ytd-structured-description-content-renderer>
+
+    <script>globalThis.__nopoe2TestWatchId = 'watch123456';</script>
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../detector.js"></script>
+    <script src="../content.js"></script>
+    <script src="content-watch.test.js"></script>
+  </body>
+</html>

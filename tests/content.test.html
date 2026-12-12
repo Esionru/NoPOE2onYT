@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Content script tests</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      ytd-video-renderer, ytd-grid-video-renderer, ytd-rich-item-renderer,
+      ytd-reel-item-renderer, ytd-channel-renderer, ytd-playlist-renderer,
+      ytd-notification-renderer, ytd-post-renderer, yt-lockup-view-model {
+        display: block;
+        margin: 10px 0;
+        padding: 8px;
+        border: 1px solid #ccc;
+      }
+      [data-nopoe2-hidden="1"] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Content script tests</h1>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <div id="fixtures">
+      <ytd-video-renderer id="poe2-video">
+        <a aria-label="Path of Exile 2 — 1.0 review by Some Channel"></a>
+        <h3><a id="video-title">Path of Exile 2 — 1.0 review</a></h3>
+        <ytd-channel-name><a id="channel-name">Some Channel</a></ytd-channel-name>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="poe1-video">
+        <h3><a id="video-title">Path of Exile 1: Keepers of the Flame</a></h3>
+        <ytd-channel-name><a id="channel-name">PoE 1 Channel</a></ytd-channel-name>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="pillars-video">
+        <h3><a id="video-title">PoE 2: Deadfire build guide</a></h3>
+        <ytd-channel-name><a id="channel-name">RPG Channel</a></ytd-channel-name>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="poe1-with-chapters">
+        <h3><a id="video-title">Why Path of Exile 1 Is About To Enter Another Golden Age</a></h3>
+        <ytd-channel-name><a id="channel-name">Dreamcore</a></ytd-channel-name>
+        <ytd-macro-markers-list-item-renderer>
+          <h3 class="macro-markers">PoE1's Journey Since PoE2</h3>
+        </ytd-macro-markers-list-item-renderer>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="poe2-live" is-live-video="">
+        <h3><a id="video-title">Path of Exile 2 1.0 Launch Live Stream</a></h3>
+        <ytd-channel-name><a id="channel-name">Raxxanterax</a></ytd-channel-name>
+        <ytd-badge-supported-renderer>
+          <badge-shape aria-label="В ЭФИРЕ"></badge-shape>
+        </ytd-badge-supported-renderer>
+        <div id="description-text">Live now</div>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="poe1-live" is-live-video="">
+        <h3><a id="video-title">Path of Exile 1 — LIVE league start</a></h3>
+        <ytd-channel-name><a id="channel-name">PoE 1 Channel</a></ytd-channel-name>
+      </ytd-video-renderer>
+
+      <ytd-video-renderer id="unrelated-video">
+        <h3><a id="video-title">Diablo 4 season 2</a></h3>
+        <ytd-channel-name><a id="channel-name">ARPG Channel</a></ytd-channel-name>
+      </ytd-video-renderer>
+
+      <ytd-reel-item-renderer id="poe2-short">
+        <a aria-label="Path of Exile 2 1.0 Shadow Build Is RIDICULOUS"></a>
+      </ytd-reel-item-renderer>
+
+      <ytm-shorts-lockup-view-model-v2 id="nested-short-outer">
+        <ytm-shorts-lockup-view-model id="nested-short-inner">
+          <h3><a id="video-title">PoE 2 short: nested lockups</a></h3>
+        </ytm-shorts-lockup-view-model>
+      </ytm-shorts-lockup-view-model-v2>
+
+      <yt-lockup-view-model id="poe2-lockup">
+        <h3><a class="ytLockupMetadataViewModelTitle">Conquerors of Wraeclast — старт</a></h3>
+      </yt-lockup-view-model>
+
+      <ytd-rich-item-renderer id="poe1-nested">
+        <yt-lockup-view-model>
+          <h3 class="yt-lockup-metadata-view-model__title">Path of Exile 1: Keepers of the Flame</h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+
+      <ytd-rich-item-renderer id="nested-card-outer">
+        <ytd-video-renderer id="nested-card-inner">
+          <h3><a id="video-title">PoE 2 nested card</a></h3>
+        </ytd-video-renderer>
+      </ytd-rich-item-renderer>
+
+      <ytd-notification-renderer id="poe2-notification">
+        <div id="message">Path of Exile 2 posted a new video</div>
+      </ytd-notification-renderer>
+
+      <ytd-post-renderer id="poe2-post">
+        <div id="content-text">PoE 2 patch 0.3 is live</div>
+      </ytd-post-renderer>
+
+      <ytd-rich-item-renderer id="shelf-wrapper">
+        <ytd-reel-shelf-renderer>
+          <ytd-reel-item-renderer id="shelf-poe1">
+            <a aria-label="Path of Exile 1 short"></a>
+          </ytd-reel-item-renderer>
+          <ytd-reel-item-renderer id="shelf-poe2">
+            <a aria-label="Path of Exile 2 short"></a>
+          </ytd-reel-item-renderer>
+        </ytd-reel-shelf-renderer>
+      </ytd-rich-item-renderer>
+
+      <ytd-channel-renderer id="poe2-channel">
+        <a id="channel-title">PoE 2 Builds</a>
+      </ytd-channel-renderer>
+
+      <ytd-playlist-renderer id="poe1-playlist">
+        <a id="video-title">Path of Exile 1 league starters</a>
+      </ytd-playlist-renderer>
+
+      <ytd-game-card-renderer id="poe2-game-card">
+        <h2>Игры</h2>
+        <a href="/channel/game-poe2">Path of Exile 2</a>
+        <span>2024</span>
+      </ytd-game-card-renderer>
+
+      <ytd-game-card-renderer id="poe1-game-card">
+        <h2>Игры</h2>
+        <a href="/channel/game-poe1">Path of Exile</a>
+        <span>2013</span>
+      </ytd-game-card-renderer>
+
+      <ytm-video-with-context-renderer id="mobile-poe2-channel">
+        <h3 class="media-item-headline"><span>Endgame guide</span></h3>
+        <ytm-badge-and-byline-renderer>
+          <span class="ytmBadgeAndBylineRendererItemByline">PoE 2 Builds</span>
+        </ytm-badge-and-byline-renderer>
+      </ytm-video-with-context-renderer>
+
+      <ytm-video-with-context-renderer id="mobile-poe1-channel">
+        <h3 class="media-item-headline"><span>Endgame guide</span></h3>
+        <ytm-badge-and-byline-renderer>
+          <span class="ytmBadgeAndBylineRendererItemByline">Path of Exile 1</span>
+        </ytm-badge-and-byline-renderer>
+      </ytm-video-with-context-renderer>
+    </div>
+
+    <div id="dynamic-host"></div>
+
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../detector.js"></script>
+    <script src="../content.js"></script>
+    <script src="../content.js"></script>
+    <script src="content.test.js"></script>
+  </body>
+</html>

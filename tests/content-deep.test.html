@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Path of Exile deep scan test</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      ytd-video-renderer { display: block; margin: 10px 0; padding: 8px; border: 1px solid #ccc; }
+      [data-nopoe2-hidden="1"] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Deep scan tests</h1>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <ytd-video-renderer id="neutral-metadata">
+      <a id="thumbnail" href="/watch?v=deep1234567">
+        <img src="https://i.ytimg.com/vi/deep1234567/hqdefault.jpg" alt="">
+      </a>
+      <h3><a id="video-title">Neutral gaming video</a></h3>
+      <ytd-channel-name><a id="channel-name">Some Channel</a></ytd-channel-name>
+    </ytd-video-renderer>
+
+    <ytd-video-renderer id="neutral-poe1">
+      <a id="thumbnail" href="/watch?v=poe1neutral">
+        <img src="https://i.ytimg.com/vi/poe1neutral/hqdefault.jpg" alt="">
+      </a>
+      <h3><a id="video-title">Neutral PoE1 video</a></h3>
+      <ytd-channel-name><a id="channel-name">PoE 1 Channel</a></ytd-channel-name>
+    </ytd-video-renderer>
+
+    <ytd-video-renderer id="neutral-rejected">
+      <a id="thumbnail" href="/watch?v=reject12345">
+        <img src="https://i.ytimg.com/vi/reject12345/hqdefault.jpg" alt="">
+      </a>
+      <h3><a id="video-title">Neutral other video</a></h3>
+      <ytd-channel-name><a id="channel-name">Other Channel</a></ytd-channel-name>
+    </ytd-video-renderer>
+
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../detector.js"></script>
+    <script src="content-deep.test.js"></script>
+    <script src="../content.js"></script>
+  </body>
+</html>

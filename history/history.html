@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Скрытые видео — No PoE2</title>
+    <link rel="stylesheet" href="history.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand">
+          <img src="../icons/icon128.png" alt="" width="46" height="46">
+          <div>
+            <h1 data-i18n="history.heading">Скрытые видео</h1>
+            <p id="summary">История фильтра No PoE2</p>
+          </div>
+        </div>
+        <button id="clear" class="clear" type="button" data-i18n="history.clear">Очистить историю</button>
+      </header>
+
+      <p class="hint" data-i18n="history.hint">
+        Сохраняются последние 200 уникальных видео. Всё хранится только в этом браузере.
+      </p>
+
+      <section id="list" class="list" aria-live="polite"></section>
+
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon">◎</div>
+        <h2 data-i18n="history.emptyTitle">Пока ничего</h2>
+        <p data-i18n="history.emptyText">Скрытые ролики появятся здесь после просмотра лент, поиска или рекомендаций.</p>
+      </div>
+
+      <footer class="footer">
+        <span>No PoE2 on YouTube · <span id="version">—</span></span>
+        <span class="footer-language">
+          <label for="history-language" data-i18n="popup.language">Язык</label>
+          <select id="history-language">
+            <option value="auto" data-i18n="popup.languageAuto">Авто</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+        </span>
+      </footer>
+    </main>
+
+    <script src="../i18n.js"></script>
+    <script src="history.js"></script>
+  </body>
+</html>
