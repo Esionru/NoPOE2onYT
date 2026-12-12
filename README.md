@@ -1,118 +1,120 @@
 # No PoE2 on YouTube
 
-Расширение для Chrome, которое убирает из YouTube контент про **Path of Exile 2**, оставляя **Path of Exile 1** и всё остальное на месте.
+**English** · [Русский](README.ru.md)
 
-## Что скрывается
+A Chrome extension that removes **Path of Exile 2** content from YouTube while keeping **Path of Exile 1** and everything else in place.
 
-- видео в рекомендациях, поиске, на главной и на страницах каналов;
-- Shorts в лентах и поиске;
-- прямые трансляции и премьеры в лентах, поиске и рекомендациях;
-- плейлисты, миксы и карточки каналов;
-- карточки игр (например, блок «Игры» с Path of Exile 2);
-- уведомления и посты сообществ;
-- уже открытое PoE2-видео или стрим: плеер ставится на паузу и закрывается заглушкой с кнопкой «Показать всё равно».
+## What gets hidden
 
-Фильтр срабатывает по названию, имени канала, описанию карточки и подписям. В режиме **глубокого поиска** он дополнительно проверяет страницу видео: полное описание, теги, игровую привязку и ИИ-конспект YouTube. Он понимает варианты:
+- videos in recommendations, search, the home feed, and channel pages;
+- Shorts in feeds and search;
+- live streams and premieres;
+- playlists, mixes, and channel cards;
+- game cards, such as the “Games” block for Path of Exile 2;
+- notifications and community posts;
+- an already open PoE2 video or stream: the player is paused and covered by a notice with a **Show anyway** button.
+
+The filter looks at titles, channel names, card descriptions, and labels. In **deep search** mode it also checks the video page: full description, tags, game metadata, and YouTube’s AI-generated summary. It recognizes:
 
 - `Path of Exile 2`, `Path of Exile II`, `#PathOfExile2`, `pathofexile2`;
 - `PoE 2`, `PoE2`, `PoE II`;
 - `Путь Изгнанника 2`, `Поэ 2`, `ПоЕ 2`;
-- названия обновлений и лиг PoE2: `The Third Edict`, `Rise of the Abyssal`, `Dawn of the Hunt`, `Conquerors of Wraeclast`, версии `0.x`;
-- старые ролики с `Path of Exile 2.0` / `PoE 2.0` — они тоже скрываются.
+- PoE2 update and league names: `The Third Edict`, `Rise of the Abyssal`, `Dawn of the Hunt`, `Conquerors of Wraeclast`, versions `0.x`;
+- older `Path of Exile 2.0` / `PoE 2.0` videos.
 
-## Что остаётся
+## What stays visible
 
-- **Path of Exile 1**, версии `3.x` и любые упоминания `PoE 1` / `PoE1`;
-- кросс-промо-наборы PoE1 с названием обновления PoE2 (например, `The Third Edict Mystery Box`), если в видео нет явного PoE2;
-- другие игры и обычные видео;
-- контент, который лишь сокращённо называется `PoE 2` в другом смысле: например, **Pillars of Eternity 2** / **Deadfire** и **Power over Ethernet**.
+- **Path of Exile 1**, `3.x` versions, and `PoE 1` / `PoE1` mentions;
+- PoE1 cross-promo boxes named after a PoE2 update (for example, `The Third Edict Mystery Box`) when the video does not explicitly mention PoE2;
+- other games and regular videos;
+- content that is only abbreviated as `PoE 2` in another context, such as **Pillars of Eternity 2** / **Deadfire** and **Power over Ethernet**.
 
-Глубокий поиск намеренно осторожен: если в названии/канале или ИИ-конспекте явно указан PoE1, а PoE2 нет — видео остаётся. Для решения по описанию и тегам требуется отсутствие упоминаний PoE1.
+Deep search is intentionally cautious: if the title/channel or AI summary explicitly mentions PoE1 and not PoE2, the video stays. Description- and tag-based decisions require the absence of PoE1 mentions.
 
-## Прямые трансляции
+## Live streams
 
-Стримы PoE2 скрываются в лентах, поиске, рекомендациях, плейлистах и уведомлениях по тем же правилам: название, имя канала и подписи карточек. Если открыть PoE2-стрим, плеер ставится на паузу и показывается заглушка с кнопкой «Показать всё равно». Чат при этом не отключается.
+PoE2 streams are hidden in feeds, search, recommendations, playlists, and notifications using the same title/channel/card rules. Opening a PoE2 stream pauses the player and shows a notice with a **Show anyway** button. Chat is not disabled.
 
-## Установка
+## Installation
 
-1. Скачайте или скопируйте папку расширения.
-2. Откройте в Chrome `chrome://extensions`.
-3. Включите **Режим разработчика**.
-4. Нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
-5. Откройте или перезагрузите YouTube.
+1. Download or copy the extension folder.
+2. Open `chrome://extensions` in Chrome.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the folder containing `manifest.json`.
+5. Open or reload YouTube.
 
-Готовая сборка для передачи лежит в `dist/nopoe2onyt-1.4.0.zip`: распакуйте её и загрузите получившуюся папку.
+A ready-to-install build is available at `dist/nopoe2onyt-1.4.0.zip`. Unpack it and load the resulting folder.
 
-После установки или обновления расширение само пытается примениться к уже открытым вкладкам YouTube. Если старая вкладка всё ещё показывает PoE2, открой попап расширения — он внедрит фильтр в текущую вкладку. Также можно один раз перезагрузить YouTube.
+After installation or an update, the extension tries to apply itself to already open YouTube tabs. If an old tab still shows PoE2 content, open the extension popup — it will inject the filter into that tab. Reloading YouTube once also works.
 
-Иконка расширения показывает, сколько карточек скрыто на текущей странице. В попапе видны счётчик текущей страницы и история: можно открыть список скрытых видео с названием, каналом, причиной и ссылкой.
+The toolbar icon shows how many items are hidden on the current page. The popup shows the current-page counter and the history: a list of hidden videos with title, channel, reason, and link.
 
-## Настройки
+## Settings
 
-В попапе можно:
+The popup lets you:
 
-- включить или выключить фильтр (настройка синхронизируется через Chrome Sync);
-- включить или выключить **глубокий поиск** (описание, теги, игровая привязка, ИИ-конспект);
-- выбрать язык интерфейса: **Авто / Русский / English**;
-- посмотреть количество скрытых элементов на странице;
-- открыть историю скрытых видео и очистить её;
-- запустить повторное сканирование страницы.
+- enable or disable the filter (synced through Chrome Sync);
+- enable or disable **deep search** (description, tags, game metadata, AI summary);
+- choose the interface language: **Auto / Russian / English**;
+- see the number of items hidden on the current page;
+- open and clear the hidden-video history;
+- rescan the current page.
 
-Оба переключателя по умолчанию включены. Глубокий поиск работает в поиске, на тематических страницах PoE, в ленте и на странице открытого видео. В ленте проверяются видимые карточки (до 16 за страницу), поэтому часть карточек может исчезнуть с небольшой задержкой.
+Both toggles are enabled by default. Deep search works in search, on PoE-related pages, in the feed, and on an open video page. In the feed, visible cards are checked in batches of up to 16, so some cards may disappear with a short delay.
 
-## Язык интерфейса
+## Interface language
 
-В попапе можно выбрать **Авто**, **Русский** или **English**. В режиме «Авто» язык определяется по языку Chrome/браузера. Выбор синхронизируется и применяется к попапу, заглушке на странице видео, истории и подсказке на иконке.
+Choose **Auto**, **Russian**, or **English** in the popup. Auto follows the Chrome/browser language. The setting is synced and applies to the popup, the video-page notice, the history page, and the toolbar tooltip.
 
-## Ограничения
+## Limitations
 
-- Расширение работает только на `youtube.com` и `m.youtube.com`, а не в мобильном приложении YouTube и не во встроенных плеерах.
-- Если вы специально открыли PoE2-видео или стрим, плеер блокируется заглушкой; кнопка «Показать всё равно» снимает блокировку до перехода на другую страницу. Отдельный плеер Shorts заглушкой не закрывается.
-- Автовоспроизведение следующего ролика, чат трансляции и комментарии не отключаются.
-- Текст на превью-картинке не распознаётся. Если ни название, ни канал, ни описание, ни метаданные не дают зацепки, видео может остаться.
-- Названия вроде «новый патч 1.0» без явного упоминания игры невозможно однозначно отнести к PoE2, поэтому они не скрываются.
-- Алгоритм намеренно осторожен с сокращением `PoE2`, чтобы не скрывать Pillars of Eternity 2 и другие игры.
-- ИИ-конспект YouTube может ошибаться; он используется только как дополнительный сигнал и не скрывает видео при явном упоминании PoE1.
-- Глубокий поиск может работать не мгновенно: метаданные подгружаются для видимых карточек (до 16 за страницу) и открытого видео, затем кэшируются. При прокрутке часть новых карточек может остаться непроверенной до перезагрузки страницы.
+- The extension works only on `youtube.com` and `m.youtube.com`, not in the YouTube mobile app or embedded players.
+- If you deliberately open a PoE2 video or stream, the player is blocked by a notice; **Show anyway** removes the block until the next navigation. The standalone Shorts player is not blocked.
+- Autoplay, live chat, and comments are not disabled.
+- Text baked into thumbnails is not recognized. If the title, channel, description, and metadata give no signal, a video may remain visible.
+- Ambiguous titles such as “new 1.0 patch” without a game name cannot be reliably classified as PoE2.
+- The algorithm is deliberately conservative with the `PoE2` abbreviation to avoid hiding Pillars of Eternity 2 and other games.
+- YouTube’s AI summary can be wrong. It is used only as an additional signal and does not hide a video with an explicit PoE1 mention.
+- Deep search is not instant: metadata is fetched for visible cards (up to 16 per page) and the open video, then cached. Some newly loaded cards may remain unchecked until the page is reloaded.
 
-## Приватность
+## Privacy
 
-Расширение не использует аналитику и не отправляет данные на сторонние серверы. Настройки хранятся в `chrome.storage.sync`, история и кэш метаданных — в `chrome.storage.local`. Для глубокого поиска расширение локально запрашивает публичные страницы YouTube, чтобы прочитать описание, теги и ИИ-конспект; эти данные не покидают браузер.
+The extension has no analytics and does not send data to third-party servers. Settings are stored in `chrome.storage.sync`; history and the metadata cache are stored in `chrome.storage.local`. For deep search, the extension locally fetches public YouTube pages to read descriptions, tags, and AI summaries. That data never leaves the browser.
 
-## Разработка
+## Development
 
-Сборка не нужна: это обычное Manifest V3-расширение без зависимостей.
+No build step is required: this is a plain Manifest V3 extension with no dependencies.
 
-Структура:
+Structure:
 
 ```text
-manifest.json        манифест расширения
-i18n.js              локализация интерфейса: ru / en / auto
-detector.js          правила определения PoE2 и анализ метаданных
-metadata.js          разбор описания/тегов/ИИ-конспекта страницы видео
-content.js           поиск карточек, скрытие, глубокий поиск и история
-styles.css           display: none для найденных элементов
-background.js         счётчик, история, кэш метаданных и автоинъекция
-popup/               попап с переключателями, языком и счётчиками
-history/             страница истории скрытых видео
-icons/               иконки
-tests/               браузерные тесты без сборки
+manifest.json        extension manifest
+i18n.js              UI localization: ru / en / auto
+detector.js          PoE2 detection rules and metadata analysis
+metadata.js          parser for watch-page description/tags/AI summary
+content.js           card discovery, hiding, deep search, and history
+styles.css           display: none for matched elements
+background.js        badge counter, history, metadata cache, auto-injection
+popup/               popup with toggles, language selector, and counters
+history/             hidden-video history page
+icons/               icons
+tests/               browser tests, no build step
 ```
 
-Тесты открываются прямо в Chrome:
+Open the tests directly in Chrome:
 
-- `tests/detector.test.html` — правила распознавания и анализ метаданных;
-- `tests/metadata.test.html` — разбор описания, тегов, игровой привязки и ИИ-конспекта;
-- `tests/content.test.html` — скрытие карточек, Shorts, стримов, игровых карточек, вложенных компонентов, динамических изменений и переключения;
-- `tests/content-deep.test.html` — глубокий поиск по метаданным и защита PoE1;
-- `tests/content-feed.test.html` — скрытие нейтральных PoE2-карточек в ленте по метаданным;
-- `tests/content-watch.test.html` — блокировка уже открытого PoE2-видео и кнопка «Показать всё равно»;
-- `tests/popup.test.html` — логика попапа и переключателей;
-- `tests/background.test.html` — счётчик, бейдж, история, кэш метаданных и автоинъекция;
-- `tests/history.test.html` — страница истории скрытых видео.
+- `tests/detector.test.html` — detection rules and metadata analysis;
+- `tests/metadata.test.html` — description, tags, game metadata, and AI-summary parsing;
+- `tests/content.test.html` — cards, Shorts, streams, game cards, nested components, dynamic changes, and toggles;
+- `tests/content-deep.test.html` — metadata deep search and PoE1 safeguards;
+- `tests/content-feed.test.html` — hiding neutral PoE2 feed cards by metadata;
+- `tests/content-watch.test.html` — blocking an open PoE2 video and the **Show anyway** button;
+- `tests/popup.test.html` — popup logic and toggles;
+- `tests/background.test.html` — counter, badge, history, metadata cache, and auto-injection;
+- `tests/history.test.html` — hidden-video history page.
 
-В каждом тестовом файле вверху страницы выводится `PASS` или список ошибок `FAIL`.
+Each test page prints `PASS` or a list of `FAIL` errors at the top.
 
-## Лицензия
+## License
 
-MIT. Проект не связан с Grinding Gear Games и YouTube.
+MIT. This project is not affiliated with Grinding Gear Games or YouTube.
