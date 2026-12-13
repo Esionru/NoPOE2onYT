@@ -11,6 +11,7 @@ const els = {
   rescan: document.getElementById('rescan'),
   history: document.getElementById('history'),
   historyCount: document.getElementById('history-count'),
+  custom: document.getElementById('custom'),
   statusDot: document.getElementById('status-dot'),
   version: document.getElementById('version'),
 };
@@ -206,6 +207,10 @@ els.language.addEventListener('change', async () => {
 
 els.history.addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('history/history.html') });
+});
+
+els.custom.addEventListener('click', () => {
+  chrome.runtime.openOptionsPage();
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>YouTube</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      ytd-video-renderer { display: block; margin: 10px 0; padding: 8px; border: 1px solid #ccc; }
+      [data-nopoe2-hidden="1"] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <ytd-video-renderer id="custom-card">
+      <a id="thumbnail" href="/watch?v=custom12345">
+        <img src="https://i.ytimg.com/vi/custom12345/hqdefault.jpg" alt="">
+      </a>
+      <h3><a id="video-title">Neutral gaming video</a></h3>
+      <ytd-channel-name><a id="channel-name">Test Channel</a></ytd-channel-name>
+    </ytd-video-renderer>
+
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../detector.js"></script>
+    <script src="../content.js"></script>
+    <script src="content-custom.test.js"></script>
+  </body>
+</html>

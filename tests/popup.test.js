@@ -17,7 +17,7 @@
   async function run() {
     await wait(200);
 
-    check('version', byId('version').textContent === '1.4.0', byId('version').textContent);
+    check('version', byId('version').textContent === '1.5.0', byId('version').textContent);
     check('initial count', byId('hidden-count').textContent === '5', byId('hidden-count').textContent);
     check('initial label', byId('stats-label').textContent === 'скрыто на этой странице', byId('stats-label').textContent);
     check('rescan enabled', byId('rescan').disabled === false);
@@ -63,6 +63,9 @@
       (globalThis.__popupTest.createdTabs[0]?.url || '').includes('history/history.html'),
       globalThis.__popupTest.createdTabs[0]?.url || '',
     );
+
+    byId('custom').click();
+    check('custom words opens options page', globalThis.__popupTest.optionsOpened === true);
 
     // Simulate a YouTube tab that was open before the extension was installed:
     // the first status message fails, the popup injects the content script and

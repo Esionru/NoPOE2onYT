@@ -20,7 +20,8 @@ The filter looks at titles, channel names, card descriptions, and labels. In **d
 - `PoE 2`, `PoE2`, `PoE II`;
 - `Путь Изгнанника 2`, `Поэ 2`, `ПоЕ 2`;
 - PoE2 update and league names: `The Third Edict`, `Rise of the Abyssal`, `Dawn of the Hunt`, `Conquerors of Wraeclast`, versions `0.x`;
-- older `Path of Exile 2.0` / `PoE 2.0` videos.
+- older `Path of Exile 2.0` / `PoE 2.0` videos;
+- custom words and tags added in the extension settings.
 
 ## What stays visible
 
@@ -43,7 +44,7 @@ PoE2 streams are hidden in feeds, search, recommendations, playlists, and notifi
 4. Click **Load unpacked** and select the folder containing `manifest.json`.
 5. Open or reload YouTube.
 
-A ready-to-install build is available at `dist/nopoe2onyt-1.4.0.zip`. Unpack it and load the resulting folder.
+A ready-to-install build is available at `dist/nopoe2onyt-1.5.0.zip`. Unpack it and load the resulting folder.
 
 After installation or an update, the extension tries to apply itself to already open YouTube tabs. If an old tab still shows PoE2 content, open the extension popup — it will inject the filter into that tab. Reloading YouTube once also works.
 
@@ -56,11 +57,21 @@ The popup lets you:
 - enable or disable the filter (synced through Chrome Sync);
 - enable or disable **deep search** (description, tags, game metadata, AI summary);
 - choose the interface language: **Auto / Russian / English**;
+- open the **custom words and tags** editor;
 - see the number of items hidden on the current page;
 - open and clear the hidden-video history;
 - rescan the current page.
 
 Both toggles are enabled by default. Deep search works in search, on PoE-related pages, in the feed, and on an open video page. In the feed, visible cards are checked in batches of up to 16, so some cards may disappear with a short delay.
+
+## Custom words and tags
+
+The **Custom words & tags** button in the popup opens a separate settings page with two lists, one term per line:
+
+- **Hide when found** — extra words and tags added to the built-in PoE2 rules;
+- **Keep visible when found** — exceptions. They take priority over both the built-in rules and the hide list.
+
+Terms are checked against titles, channels, card descriptions, full video descriptions, tags, game metadata, and AI summaries. The lists sync through Chrome Sync.
 
 ## Interface language
 
@@ -96,6 +107,7 @@ content.js           card discovery, hiding, deep search, and history
 styles.css           display: none for matched elements
 background.js        badge counter, history, metadata cache, auto-injection
 popup/               popup with toggles, language selector, and counters
+options/             custom words and tags editor
 history/             hidden-video history page
 icons/               icons
 tests/               browser tests, no build step
@@ -108,8 +120,10 @@ Open the tests directly in Chrome:
 - `tests/content.test.html` — cards, Shorts, streams, game cards, nested components, dynamic changes, and toggles;
 - `tests/content-deep.test.html` — metadata deep search and PoE1 safeguards;
 - `tests/content-feed.test.html` — hiding neutral PoE2 feed cards by metadata;
+- `tests/content-custom.test.html` — custom words, exception priority, and history;
 - `tests/content-watch.test.html` — blocking an open PoE2 video and the **Show anyway** button;
 - `tests/popup.test.html` — popup logic and toggles;
+- `tests/options.test.html` — saving and clearing custom words and tags;
 - `tests/background.test.html` — counter, badge, history, metadata cache, and auto-injection;
 - `tests/history.test.html` — hidden-video history page.
 

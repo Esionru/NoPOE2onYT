@@ -5,6 +5,7 @@ if (typeof importScripts === 'function') {
 }
 
 const i18n = globalThis.NoPoe2I18n;
+const detector = globalThis.NoPoe2Detector;
 const MAX_BADGE = 99;
 const BADGE_COLOR = '#d93025';
 
@@ -46,24 +47,54 @@ function clearBadge(tabId) {
   setBadgeTitle(tabId, i18n ? i18n.t('badge.default') : 'No PoE2 on YouTube');
 }
 
-function refreshLanguage() {
+let appliedCustomTermsKey = null;
+
+function applyCustomTerms(hideTerms, keepTerms) {
+  const hide = Array.isArray(hideTerms) ? hideTerms : [];
+  const keep = Array.isArray(keepTerms) ? keepTerms : [];
+  const key = JSON.stringify([hide, keep]);
+
+  if (key === appliedCustomTermsKey) return;
+
+  const hadPrevious = appliedCustomTermsKey !== null;
+  appliedCustomTermsKey = key;
+
+  if (detector && typeof detector.setCustomTerms === 'function') {
+    detector.setCustomTerms(hide, keep);
+  }
+
+  // Existing metadata verdicts were computed with the old word lists.
+  if (hadPrevious) invalidateMetadataCache();
+}
+
+function refreshSettings() {
   try {
     const sync = chrome.storage && chrome.storage.sync;
     if (!sync || typeof sync.get !== 'function') return;
-    sync.get({ uiLanguage: 'auto' }).then((settings) => {
+    sync.get({
+      uiLanguage: 'auto',
+      customHideTerms: [],
+      customKeepTerms: [],
+    }).then((settings) => {
       if (i18n) i18n.setLanguage(settings.uiLanguage);
+      applyCustomTerms(settings.customHideTerms, settings.customKeepTerms);
     }).catch(() => {});
   } catch (_) {
-    // Keep the default language.
+    // Keep the default language and built-in rules.
   }
 }
 
-refreshLanguage();
+refreshSettings();
 
 if (chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName === 'sync' && changes.uiLanguage && i18n) {
+    if (areaName !== 'sync' || !changes) return;
+
+    if (changes.uiLanguage && i18n) {
       i18n.setLanguage(changes.uiLanguage.newValue);
+    }
+    if (changes.customHideTerms || changes.customKeepTerms) {
+      refreshSettings();
     }
   });
 }
@@ -103,12 +134,17 @@ async function injectIntoOpenYouTubeTabs() {
   );
 }
 
-for (const event of [chrome.runtime.onInstalled, chrome.runtime.onStartup]) {
-  if (event && typeof event.addListener === 'function') {
-    event.addListener(() => {
-      void injectIntoOpenYouTubeTabs();
-    });
-  }
+if (chrome.runtime.onInstalled && typeof chrome.runtime.onInstalled.addListener === 'function') {
+  chrome.runtime.onInstalled.addListener(() => {
+    invalidateMetadataCache();
+    void injectIntoOpenYouTubeTabs();
+  });
+}
+
+if (chrome.runtime.onStartup && typeof chrome.runtime.onStartup.addListener === 'function') {
+  chrome.runtime.onStartup.addListener(() => {
+    void injectIntoOpenYouTubeTabs();
+  });
 }
 
 function sanitizeUrl(value, allowedPrefixes) {
@@ -249,6 +285,21 @@ function saveMetadataCache() {
   chrome.storage.local
     .set({ [METADATA_CACHE_KEY]: metadataCache })
     .catch(() => {});
+}
+
+function invalidateMetadataCache() {
+  metadataCache = null;
+  metadataCachePromise = null;
+
+  try {
+    const local = chrome.storage && chrome.storage.local;
+    if (local && typeof local.remove === 'function') {
+      const result = local.remove(METADATA_CACHE_KEY);
+      if (result && typeof result.catch === 'function') result.catch(() => {});
+    }
+  } catch (_) {
+    // Cache invalidation is best-effort.
+  }
 }
 
 function metadataCacheTtl(entry) {

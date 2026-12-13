@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Custom words &amp; tags — No PoE2</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand">
+          <img src="../icons/icon128.png" alt="" width="46" height="46">
+          <div>
+            <h1 data-i18n="options.title">Свои слова и теги</h1>
+            <p data-i18n="options.subtitle">Дополнительные правила для фильтра</p>
+          </div>
+        </div>
+      </header>
+
+      <p class="note" data-i18n-html="options.note">
+        Слова из первого поля добавляются к встроенным правилам PoE2.
+        Слова из второго поля оставляют видео видимым и имеют приоритет.
+      </p>
+
+      <section class="card">
+        <label for="custom-hide" data-i18n="options.hideLabel">Скрывать, если встречается</label>
+        <p class="hint" data-i18n="options.hideHint">
+          Один термин на строку. Например: название лиги, тег стримера, имя босса.
+        </p>
+        <textarea
+          id="custom-hide"
+          spellcheck="false"
+          data-i18n-placeholder="options.hidePlaceholder"
+          placeholder="chayula&#10;my private league&#10;#my-poe2-tag"
+        ></textarea>
+      </section>
+
+      <section class="card">
+        <label for="custom-keep" data-i18n="options.keepLabel">Оставлять видимым, если встречается</label>
+        <p class="hint" data-i18n="options.keepHint">
+          Один термин на строку. Исключения имеют приоритет над скрытием.
+        </p>
+        <textarea
+          id="custom-keep"
+          spellcheck="false"
+          data-i18n-placeholder="options.keepPlaceholder"
+          placeholder="path of exile 1&#10;poe 1&#10;my allowed video"
+        ></textarea>
+      </section>
+
+      <div class="actions">
+        <button id="save" class="button primary" type="button" data-i18n="options.save">Сохранить</button>
+        <button id="clear" class="button secondary" type="button" data-i18n="options.clear">Очистить</button>
+        <span id="status" class="status" aria-live="polite"></span>
+      </div>
+
+      <footer class="footer">
+        <span>No PoE2 on YouTube · <span id="version">—</span></span>
+        <span data-i18n="options.footer">правила синхронизируются через Chrome Sync</span>
+      </footer>
+    </main>
+
+    <script src="../i18n.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

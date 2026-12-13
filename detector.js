@@ -68,6 +68,11 @@
     ...POE2_LEAGUE_PATTERNS,
   ];
 
+  const MAX_CUSTOM_TERMS = 60;
+  const MAX_CUSTOM_TERM_LENGTH = 80;
+  let customHideTerms = [];
+  let customKeepTerms = [];
+
   function normalize(text) {
     return String(text || '')
       .normalize('NFKC')
@@ -80,6 +85,39 @@
 
   function matchesAny(patterns, text) {
     return patterns.some((pattern) => pattern.test(text));
+  }
+
+  function normalizeTermList(terms) {
+    const result = [];
+    const seen = new Set();
+
+    for (const raw of Array.isArray(terms) ? terms : []) {
+      const term = normalize(raw).slice(0, MAX_CUSTOM_TERM_LENGTH);
+      if (!term || seen.has(term)) continue;
+      seen.add(term);
+      result.push(term);
+      if (result.length >= MAX_CUSTOM_TERMS) break;
+    }
+
+    return result;
+  }
+
+  function setCustomTerms(hideTerms = [], keepTerms = []) {
+    customHideTerms = normalizeTermList(hideTerms);
+    customKeepTerms = normalizeTermList(keepTerms);
+  }
+
+  function hasTermMatch(terms, normalizedText) {
+    if (!normalizedText) return false;
+    return terms.some((term) => normalizedText.includes(term));
+  }
+
+  function hasCustomKeep(text) {
+    return hasTermMatch(customKeepTerms, normalize(text));
+  }
+
+  function hasCustomHide(text) {
+    return hasTermMatch(customHideTerms, normalize(text));
   }
 
   function countMatches(patterns, text) {
@@ -112,6 +150,9 @@
   function isPoe2(text) {
     const normalized = normalize(text);
     if (!normalized) return false;
+
+    if (hasTermMatch(customKeepTerms, normalized)) return false;
+    if (hasTermMatch(customHideTerms, normalized)) return true;
 
     const hasExplicitPoe2 = matchesAny(EXPLICIT_POE2_PATTERNS, normalized);
     const hasPoe1 = matchesAny(POE1_PATTERNS, normalized);
@@ -147,7 +188,16 @@
     if (!description) return { hide: false, reason: null };
 
     const hard = normalize(hardText);
-    if (hasPoe1(`${hard} ${description}`)) return { hide: false, reason: 'poe1' };
+    const combined = `${hard} ${description}`;
+
+    if (hasTermMatch(customKeepTerms, combined)) {
+      return { hide: false, reason: 'custom' };
+    }
+    if (hasTermMatch(customHideTerms, combined)) {
+      return { hide: true, reason: 'custom' };
+    }
+
+    if (hasPoe1(combined)) return { hide: false, reason: 'poe1' };
 
     // Only a full "Path of Exile 2" spelling is strong enough for a
     // description-only decision; bare "PoE2" mentions are too easy to confuse
@@ -179,6 +229,22 @@
       : [];
 
     const hard = normalize(`${title} ${channel}`);
+    const allText = normalize([
+      title,
+      channel,
+      description,
+      aiSummary,
+      keywords.join(' '),
+      games.join(' '),
+    ].join(' '));
+
+    if (hasTermMatch(customKeepTerms, allText)) {
+      return { hide: false, reason: 'custom' };
+    }
+    if (hasTermMatch(customHideTerms, allText)) {
+      return { hide: true, reason: 'custom' };
+    }
+
     if (isPoe2(hard)) return { hide: true, reason: 'название/канал' };
     if (hasPoe1(hard) && !hasExplicitPoe2(hard)) {
       return { hide: false, reason: 'poe1' };
@@ -218,9 +284,12 @@
     analyzeDescription,
     analyzeMetadata,
     countPoe2Signals,
+    hasCustomHide,
+    hasCustomKeep,
     hasExplicitPoe2,
     hasPoe1,
     isPoe2,
     normalize,
+    setCustomTerms,
   });
 })();

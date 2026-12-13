@@ -8,6 +8,7 @@
     storageListeners: [],
     scriptingCalls: [],
     createdTabs: [],
+    optionsOpened: false,
     failNextSend: false,
     history: [{ id: 'v1' }, { id: 'v2' }, { id: 'v3' }],
     page: { enabled: true, deepScan: true, hiddenCount: 5 },
@@ -18,10 +19,13 @@
   globalThis.chrome = {
     runtime: {
       getManifest() {
-        return { version: '1.4.0' };
+        return { version: '1.5.0' };
       },
       getURL(path) {
         return `chrome-extension://test-id/${path}`;
+      },
+      openOptionsPage() {
+        state.optionsOpened = true;
       },
     },
     storage: {

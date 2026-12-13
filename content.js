@@ -165,6 +165,8 @@
   let watchPauseTimer = 0;
   let watchBlockReason = null;
   let watchBlockLabels = null;
+  let customHideTerms = [];
+  let customKeepTerms = [];
 
   function elementFor(node) {
     if (!node) return null;
@@ -688,6 +690,11 @@
 
     const info = watchPageInfo(videoId);
     const hardText = `${info.title} ${info.channel}`;
+    const pageText = cleanText([
+      document.querySelector('ytd-watch-metadata')?.innerText || '',
+      document.querySelector('ytd-structured-description-content-renderer')?.innerText || '',
+    ].join(' '));
+    const fullPageText = `${hardText} ${pageText}`;
 
     if (detector.isPoe2(hardText)) {
       showWatchBlock(videoId, 'название/канал');
@@ -695,6 +702,12 @@
     }
 
     if (detector.hasPoe1(hardText) && !detector.hasExplicitPoe2(hardText)) {
+      return;
+    }
+
+    if (detector.hasCustomKeep(fullPageText)) return;
+    if (detector.hasCustomHide(fullPageText)) {
+      showWatchBlock(videoId, 'custom');
       return;
     }
 
@@ -771,12 +784,14 @@
     if (textCache.get(el) === signature) return;
     textCache.set(el, signature);
 
-    const hardHide = pieces.some((piece) => detector.isPoe2(piece));
     const hardText = pieces.join(' ');
+    const customKeep = detector.hasCustomKeep(hardText);
+    const customHide = detector.hasCustomHide(hardText);
+    const hardHide = !customKeep && pieces.some((piece) => detector.isPoe2(piece));
     const hardPoe1 = detector.hasPoe1(hardText);
 
     let hide = hardHide;
-    let reason = hardHide ? 'название/канал' : null;
+    let reason = hardHide ? (customHide ? 'custom' : 'название/канал') : null;
 
     if (!hide) {
       const descriptionAnalysis = detector.analyzeDescription(description, hardText);
@@ -1187,6 +1202,26 @@
     });
   }
 
+  function applyCustomTerms(hideTerms, keepTerms) {
+    customHideTerms = Array.isArray(hideTerms) ? hideTerms : [];
+    customKeepTerms = Array.isArray(keepTerms) ? keepTerms : [];
+    detector.setCustomTerms(customHideTerms, customKeepTerms);
+
+    metadataVerdicts.clear();
+    deepScanRequested.clear();
+    watchVerdictRequested.clear();
+    revealedWatchVideos.clear();
+    deepScanCount = 0;
+    textCache = new WeakMap();
+
+    if (watchBlock) clearWatchBlock({ resume: true });
+    if (!enabled) return;
+
+    scanAll();
+    scheduleWatchCheck(300);
+    scheduleDeepScan();
+  }
+
   function installStorageListener() {
     const storage = globalThis.chrome && globalThis.chrome.storage;
     if (!storage || !storage.onChanged || typeof storage.onChanged.addListener !== 'function') {
@@ -1206,6 +1241,21 @@
       if (changes.uiLanguage) {
         i18n.setLanguage(changes.uiLanguage.newValue);
         updateWatchBlockLabels();
+      }
+
+      const customChanged = Boolean(changes.customHideTerms || changes.customKeepTerms);
+      if (customChanged) {
+        if (changes.customHideTerms) {
+          customHideTerms = Array.isArray(changes.customHideTerms.newValue)
+            ? changes.customHideTerms.newValue
+            : [];
+        }
+        if (changes.customKeepTerms) {
+          customKeepTerms = Array.isArray(changes.customKeepTerms.newValue)
+            ? changes.customKeepTerms.newValue
+            : [];
+        }
+        applyCustomTerms(customHideTerms, customKeepTerms);
       }
 
       if (changes.enabled) {
@@ -1290,7 +1340,13 @@
     }
 
     try {
-      sync.get({ enabled: true, deepScan: true, uiLanguage: 'auto' }, (items) => {
+      sync.get({
+        enabled: true,
+        deepScan: true,
+        uiLanguage: 'auto',
+        customHideTerms: [],
+        customKeepTerms: [],
+      }, (items) => {
         if (globalThis.chrome && globalThis.chrome.runtime && globalThis.chrome.runtime.lastError) {
           init();
           return;
@@ -1298,6 +1354,9 @@
         enabled = !items || items.enabled !== false;
         deepScanEnabled = !items || items.deepScan !== false;
         i18n.setLanguage(items?.uiLanguage || 'auto');
+        customHideTerms = Array.isArray(items?.customHideTerms) ? items.customHideTerms : [];
+        customKeepTerms = Array.isArray(items?.customKeepTerms) ? items.customKeepTerms : [];
+        detector.setCustomTerms(customHideTerms, customKeepTerms);
         init();
       });
     } catch (_) {

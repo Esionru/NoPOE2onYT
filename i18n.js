@@ -25,8 +25,24 @@
       'popup.loadError': 'не удалось загрузить',
       'popup.rescan': 'Пересканировать страницу',
       'popup.historyButton': 'Какие видео скрыты',
+      'popup.customButton': 'Свои слова и теги',
       'popup.note': 'Фильтр ищет <strong>Path of Exile 2</strong> в названиях, каналах, описании и метаданных видео. <strong>Path of Exile 1</strong> остаётся видимым.',
       'popup.local': 'всё работает локально',
+      'options.pageTitle': 'Свои слова и теги — No PoE2',
+      'options.title': 'Свои слова и теги',
+      'options.subtitle': 'Дополнительные правила для фильтра',
+      'options.note': 'Слова из первого поля <strong>добавляются</strong> к встроенным правилам PoE2. Слова из второго поля <strong>оставляют</strong> видео видимым и имеют приоритет.',
+      'options.hideLabel': 'Скрывать, если встречается',
+      'options.hideHint': 'До 60 терминов, по одному на строку. Например: название лиги, тег стримера, имя босса.',
+      'options.hidePlaceholder': 'chayula\nmy private league\n#my-poe2-tag',
+      'options.keepLabel': 'Оставлять видимым, если встречается',
+      'options.keepHint': 'До 60 терминов, по одному на строку. Исключения имеют приоритет над скрытием.',
+      'options.keepPlaceholder': 'path of exile 1\npoe 1\nmy allowed video',
+      'options.save': 'Сохранить',
+      'options.clear': 'Очистить',
+      'options.confirmClear': 'Очистить свои слова и теги?',
+      'options.saved': 'Сохранено',
+      'options.footer': 'правила синхронизируются через Chrome Sync',
       'history.pageTitle': 'Скрытые видео — No PoE2',
       'history.heading': 'Скрытые видео',
       'history.subtitle': 'История фильтра No PoE2',
@@ -54,6 +70,7 @@
       'reason.tags': 'теги',
       'reason.game': 'игра',
       'reason.metadata': 'метаданные',
+      'reason.custom': 'свои слова',
     },
     en: {
       'popup.subtitle': 'YouTube filter',
@@ -72,8 +89,24 @@
       'popup.loadError': 'failed to load',
       'popup.rescan': 'Rescan page',
       'popup.historyButton': 'Hidden videos',
+      'popup.customButton': 'Custom words & tags',
       'popup.note': 'Searches for <strong>Path of Exile 2</strong> in titles, channels, descriptions, and video metadata. <strong>Path of Exile 1</strong> stays visible.',
       'popup.local': 'runs locally',
+      'options.pageTitle': 'Custom words & tags — No PoE2',
+      'options.title': 'Custom words & tags',
+      'options.subtitle': 'Extra rules for the filter',
+      'options.note': 'Words in the first field are <strong>added</strong> to the built-in PoE2 rules. Words in the second field <strong>keep</strong> a video visible and take priority.',
+      'options.hideLabel': 'Hide when found',
+      'options.hideHint': 'Up to 60 terms, one per line. For example: a league name, a streamer tag, or a boss name.',
+      'options.hidePlaceholder': 'chayula\nmy private league\n#my-poe2-tag',
+      'options.keepLabel': 'Keep visible when found',
+      'options.keepHint': 'Up to 60 terms, one per line. Exceptions take priority over hiding.',
+      'options.keepPlaceholder': 'path of exile 1\npoe 1\nmy allowed video',
+      'options.save': 'Save',
+      'options.clear': 'Clear',
+      'options.confirmClear': 'Clear custom words and tags?',
+      'options.saved': 'Saved',
+      'options.footer': 'rules sync through Chrome Sync',
       'history.pageTitle': 'Hidden videos — No PoE2',
       'history.heading': 'Hidden videos',
       'history.subtitle': 'No PoE2 filter history',
@@ -101,6 +134,7 @@
       'reason.tags': 'tags',
       'reason.game': 'game',
       'reason.metadata': 'metadata',
+      'reason.custom': 'custom words',
     },
   };
 
@@ -112,6 +146,7 @@
     'теги': 'reason.tags',
     'игра': 'reason.game',
     'метаданные': 'reason.metadata',
+    'custom': 'reason.custom',
   };
 
   const listeners = new Set();
@@ -209,6 +244,9 @@
     }
     for (const el of root.querySelectorAll('[data-i18n-aria]')) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    }
+    for (const el of root.querySelectorAll('[data-i18n-placeholder]')) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
     }
   }
 

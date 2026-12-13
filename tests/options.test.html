@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Options tests</title>
+  </head>
+  <body>
+    <h1 data-i18n="options.title">Custom words</h1>
+    <label for="custom-hide" data-i18n="options.hideLabel">Hide</label>
+    <textarea id="custom-hide"></textarea>
+    <label for="custom-keep" data-i18n="options.keepLabel">Keep</label>
+    <textarea id="custom-keep"></textarea>
+    <button id="save" type="button" data-i18n="options.save">Save</button>
+    <button id="clear" type="button" data-i18n="options.clear">Clear</button>
+    <span id="status"></span>
+    <span id="version"></span>
+
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <script src="options.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../options/options.js"></script>
+    <script src="options.test.js"></script>
+  </body>
+</html>

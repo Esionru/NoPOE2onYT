@@ -192,6 +192,37 @@
     if (!ok) failures.push(`hasPoe1: ${text}`);
   }
 
+  globalThis.NoPoe2Detector.setCustomTerms(
+    ['chayula', 'my private league'],
+    ['keep this video'],
+  );
+
+  const customChecks = [
+    ['custom hide word', globalThis.NoPoe2Detector.isPoe2('Totally unrelated chayula stream'), true],
+    ['custom keep overrides PoE2', globalThis.NoPoe2Detector.isPoe2('PoE 2 keep this video'), false],
+    ['custom keep trims terms', globalThis.NoPoe2Detector.hasCustomKeep('KEEP THIS VIDEO'), true],
+    ['custom hide in description', globalThis.NoPoe2Detector.analyzeDescription('chayula', '').hide, true],
+    ['custom hide in metadata', globalThis.NoPoe2Detector.analyzeMetadata({
+      title: 'Neutral',
+      channel: 'Channel',
+      description: 'my private league',
+    }).hide, true],
+    ['custom keep in metadata', globalThis.NoPoe2Detector.analyzeMetadata({
+      title: 'Path of Exile 2',
+      channel: 'Channel',
+      aiSummary: 'keep this video',
+    }).hide, false],
+  ];
+
+  for (const [name, actual, expected] of customChecks) {
+    total += 1;
+    const ok = actual === expected;
+    lines.push(`${ok ? 'PASS' : 'FAIL'} | ${name}: expected ${expected}, got ${actual}`);
+    if (!ok) failures.push(name);
+  }
+
+  globalThis.NoPoe2Detector.setCustomTerms([], []);
+
   document.getElementById('details').textContent = lines.join('\n');
   document.getElementById('results').textContent = failures.length
     ? `FAIL ${failures.length}/${total}`

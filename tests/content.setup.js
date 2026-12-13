@@ -32,6 +32,14 @@
         listener({ uiLanguage: { newValue: uiLanguage } }, 'sync');
       }
     },
+    setCustomTerms(hideTerms, keepTerms) {
+      for (const listener of storageListeners) {
+        listener({
+          customHideTerms: { newValue: hideTerms },
+          customKeepTerms: { newValue: keepTerms },
+        }, 'sync');
+      }
+    },
     getStatus() {
       let response = null;
       for (const listener of messageListeners) {
