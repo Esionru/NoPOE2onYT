@@ -5,6 +5,7 @@ const i18n = globalThis.NoPoe2I18n;
 const els = {
   enabled: document.getElementById('enabled'),
   deepScan: document.getElementById('deep-scan'),
+  homeGrid: document.getElementById('home-grid'),
   language: document.getElementById('language'),
   hiddenCount: document.getElementById('hidden-count'),
   statsLabel: document.getElementById('stats-label'),
@@ -107,6 +108,9 @@ async function refreshFromPage() {
     if (typeof status.deepScan === 'boolean') {
       els.deepScan.checked = status.deepScan;
     }
+    if (typeof status.homeGridOnly === 'boolean') {
+      els.homeGrid.checked = status.homeGridOnly;
+    }
   } else {
     pageStatus = null;
   }
@@ -130,10 +134,12 @@ async function init() {
   const settings = await chrome.storage.sync.get({
     enabled: true,
     deepScan: true,
+    homeGridOnly: true,
     uiLanguage: 'auto',
   });
   els.enabled.checked = settings.enabled !== false;
   els.deepScan.checked = settings.deepScan !== false;
+  els.homeGrid.checked = settings.homeGridOnly !== false;
   els.language.value = settings.uiLanguage === 'ru' || settings.uiLanguage === 'en'
     ? settings.uiLanguage
     : 'auto';
@@ -191,6 +197,18 @@ els.deepScan.addEventListener('change', async () => {
   await sendToActiveTab({ type: 'NOPOE2_SET_DEEP_SCAN', enabled });
 });
 
+els.homeGrid.addEventListener('change', async () => {
+  const enabled = els.homeGrid.checked;
+
+  try {
+    await chrome.storage.sync.set({ homeGridOnly: enabled });
+  } catch (_) {
+    // The content script will pick this up on the next storage event.
+  }
+
+  await sendToActiveTab({ type: 'NOPOE2_SET_HOME_GRID_ONLY', enabled });
+});
+
 els.language.addEventListener('change', async () => {
   const uiLanguage = els.language.value;
 
@@ -230,6 +248,10 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     els.deepScan.checked = changes.deepScan.newValue !== false;
   }
 
+  if (changes.homeGridOnly) {
+    els.homeGrid.checked = changes.homeGridOnly.newValue !== false;
+  }
+
   if (changes.uiLanguage) {
     els.language.value = changes.uiLanguage.newValue === 'ru' || changes.uiLanguage.newValue === 'en'
       ? changes.uiLanguage.newValue
@@ -239,7 +261,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     render();
   }
 
-  if ((changes.enabled || changes.deepScan || changes.uiLanguage) && tabId !== null) {
+  if ((changes.enabled || changes.deepScan || changes.homeGridOnly || changes.uiLanguage) && tabId !== null) {
     refreshFromPage();
   }
 });

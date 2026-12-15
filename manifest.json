@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "No PoE2 on YouTube",
   "short_name": "No PoE2",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Скрывает видео, Shorts, стримы и рекомендации про Path of Exile 2 на YouTube. Контент по Path of Exile 1 остаётся.",
   "minimum_chrome_version": "110",
   "permissions": ["storage", "scripting"],

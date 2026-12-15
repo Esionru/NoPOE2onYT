@@ -141,6 +141,7 @@
 
   let enabled = true;
   let deepScanEnabled = true;
+  let homeGridOnly = true;
   let started = false;
   let observer = null;
   let textCache = new WeakMap();
@@ -1125,15 +1126,24 @@
     textCache = new WeakMap();
   }
 
+  function applyHomeGridOnly() {
+    document.documentElement.classList.toggle(
+      'nopoe2-home-grid-only',
+      Boolean(enabled && homeGridOnly),
+    );
+  }
+
   function setEnabled(value) {
     const next = value !== false;
 
     if (enabled === next) {
+      applyHomeGridOnly();
       if (next) scanAll();
       return;
     }
 
     enabled = next;
+    applyHomeGridOnly();
 
     if (!enabled) {
       stopObserver();
@@ -1165,6 +1175,7 @@
     return {
       enabled,
       deepScan: deepScanEnabled,
+      homeGridOnly,
       hiddenCount: enabled ? countHidden() : 0,
     };
   }
@@ -1197,6 +1208,10 @@
           scheduleDeepScan();
           scheduleWatchCheck(200);
         }
+        sendResponse(currentStatus());
+      } else if (message.type === 'NOPOE2_SET_HOME_GRID_ONLY') {
+        homeGridOnly = message.enabled !== false;
+        applyHomeGridOnly();
         sendResponse(currentStatus());
       }
     });
@@ -1258,6 +1273,11 @@
         applyCustomTerms(customHideTerms, customKeepTerms);
       }
 
+      if (changes.homeGridOnly) {
+        homeGridOnly = changes.homeGridOnly.newValue !== false;
+        applyHomeGridOnly();
+      }
+
       if (changes.enabled) {
         setEnabled(changes.enabled.newValue !== false);
       }
@@ -1315,6 +1335,7 @@
     if (started) return;
     started = true;
 
+    applyHomeGridOnly();
     installMessageListener();
     installStorageListener();
     installNavigationListeners();
@@ -1343,6 +1364,7 @@
       sync.get({
         enabled: true,
         deepScan: true,
+        homeGridOnly: true,
         uiLanguage: 'auto',
         customHideTerms: [],
         customKeepTerms: [],
@@ -1353,6 +1375,7 @@
         }
         enabled = !items || items.enabled !== false;
         deepScanEnabled = !items || items.deepScan !== false;
+        homeGridOnly = !items || items.homeGridOnly !== false;
         i18n.setLanguage(items?.uiLanguage || 'auto');
         customHideTerms = Array.isArray(items?.customHideTerms) ? items.customHideTerms : [];
         customKeepTerms = Array.isArray(items?.customKeepTerms) ? items.customKeepTerms : [];

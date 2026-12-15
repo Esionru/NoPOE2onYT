@@ -2,7 +2,7 @@
   'use strict';
 
   const state = {
-    stored: { enabled: true, deepScan: true, uiLanguage: 'ru' },
+    stored: { enabled: true, deepScan: true, homeGridOnly: true, uiLanguage: 'ru' },
     storageWrites: [],
     sentMessages: [],
     storageListeners: [],
@@ -11,7 +11,7 @@
     optionsOpened: false,
     failNextSend: false,
     history: [{ id: 'v1' }, { id: 'v2' }, { id: 'v3' }],
-    page: { enabled: true, deepScan: true, hiddenCount: 5 },
+    page: { enabled: true, deepScan: true, homeGridOnly: true, hiddenCount: 5 },
   };
 
   globalThis.__popupTest = state;
@@ -19,7 +19,7 @@
   globalThis.chrome = {
     runtime: {
       getManifest() {
-        return { version: '1.5.0' };
+        return { version: '1.6.0' };
       },
       getURL(path) {
         return `chrome-extension://test-id/${path}`;
@@ -73,6 +73,13 @@
           state.page = {
             ...state.page,
             deepScan: message.enabled !== false,
+          };
+        }
+
+        if (message.type === 'NOPOE2_SET_HOME_GRID_ONLY') {
+          state.page = {
+            ...state.page,
+            homeGridOnly: message.enabled !== false,
           };
         }
 

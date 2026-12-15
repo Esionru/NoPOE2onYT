@@ -17,12 +17,13 @@
   async function run() {
     await wait(200);
 
-    check('version', byId('version').textContent === '1.5.0', byId('version').textContent);
+    check('version', byId('version').textContent === '1.6.0', byId('version').textContent);
     check('initial count', byId('hidden-count').textContent === '5', byId('hidden-count').textContent);
     check('initial label', byId('stats-label').textContent === 'скрыто на этой странице', byId('stats-label').textContent);
     check('rescan enabled', byId('rescan').disabled === false);
     check('status active', byId('status-dot').classList.contains('is-active'));
     check('deep scan enabled by default', byId('deep-scan').checked === true);
+    check('home grid only enabled by default', byId('home-grid').checked === true);
     check('history count', byId('history-count').textContent === '3', byId('history-count').textContent);
     check('language setting loaded', byId('language').value === 'ru', byId('language').value);
 
@@ -55,6 +56,24 @@
 
     byId('deep-scan').checked = true;
     byId('deep-scan').dispatchEvent(new Event('change'));
+    await wait(100);
+
+    byId('home-grid').checked = false;
+    byId('home-grid').dispatchEvent(new Event('change'));
+    await wait(100);
+    check(
+      'home grid writes setting',
+      globalThis.__popupTest.storageWrites.some((write) => write.homeGridOnly === false),
+    );
+    check(
+      'home grid message sent',
+      globalThis.__popupTest.sentMessages.some(
+        (message) => message.type === 'NOPOE2_SET_HOME_GRID_ONLY' && message.enabled === false,
+      ),
+    );
+
+    byId('home-grid').checked = true;
+    byId('home-grid').dispatchEvent(new Event('change'));
     await wait(100);
 
     byId('history').click();

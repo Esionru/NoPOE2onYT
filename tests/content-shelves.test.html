@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Home shelves tests</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+      ytd-rich-item-renderer,
+      ytd-rich-section-renderer,
+      ytd-rich-shelf-renderer,
+      ytd-continuation-item-renderer,
+      yt-new-shelf-view-model,
+      yt-shelf-view-model {
+        display: block;
+        margin: 10px 0;
+        padding: 8px;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <ytd-browse page-subtype="home">
+      <ytd-rich-grid-renderer>
+        <div id="contents">
+          <ytd-rich-section-renderer id="section-shelf">
+            <ytd-rich-shelf-renderer id="rich-shelf">
+              <ytd-rich-item-renderer id="shelf-card" is-shelf-item="true">
+                <h3><a id="video-title">Shelf video</a></h3>
+                <ytd-channel-name><a id="channel-name">Shelf Channel</a></ytd-channel-name>
+              </ytd-rich-item-renderer>
+            </ytd-rich-shelf-renderer>
+          </ytd-rich-section-renderer>
+
+          <yt-new-shelf-view-model id="new-shelf">
+            <p>Nовые</p>
+          </yt-new-shelf-view-model>
+
+          <yt-shelf-view-model id="shelf-view-model">
+            <p>Самые актуальные</p>
+          </yt-shelf-view-model>
+
+          <ytd-rich-item-renderer id="main-card">
+            <h3><a id="video-title">Neutral main video</a></h3>
+            <ytd-channel-name><a id="channel-name">Main Channel</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+
+          <ytd-continuation-item-renderer id="loader"></ytd-continuation-item-renderer>
+        </div>
+      </ytd-rich-grid-renderer>
+    </ytd-browse>
+
+    <ytd-browse page-subtype="channels">
+      <ytd-rich-grid-renderer>
+        <div id="contents">
+          <ytd-rich-section-renderer id="channel-shelf">
+            <ytd-rich-shelf-renderer id="channel-rich-shelf"></ytd-rich-shelf-renderer>
+          </ytd-rich-section-renderer>
+          <ytd-rich-item-renderer id="channel-card">
+            <h3><a id="video-title">Channel video</a></h3>
+          </ytd-rich-item-renderer>
+        </div>
+      </ytd-rich-grid-renderer>
+    </ytd-browse>
+
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../detector.js"></script>
+    <script src="../content.js"></script>
+    <script src="content-shelves.test.js"></script>
+  </body>
+</html>

@@ -14,6 +14,7 @@
     metadataVerdicts,
     metadataRequests,
     deepScan: true,
+    homeGridOnly: true,
     uiLanguage: 'ru',
     setEnabled(enabled) {
       for (const listener of storageListeners) {
@@ -24,6 +25,12 @@
       globalThis.__test.deepScan = enabled;
       for (const listener of storageListeners) {
         listener({ deepScan: { newValue: enabled } }, 'sync');
+      }
+    },
+    setHomeGridOnly(enabled) {
+      globalThis.__test.homeGridOnly = enabled;
+      for (const listener of storageListeners) {
+        listener({ homeGridOnly: { newValue: enabled } }, 'sync');
       }
     },
     setLanguage(uiLanguage) {
@@ -79,6 +86,7 @@
             ...defaults,
             enabled: true,
             deepScan: globalThis.__test.deepScan,
+            homeGridOnly: globalThis.__test.homeGridOnly,
             uiLanguage: globalThis.__test.uiLanguage,
           });
         },

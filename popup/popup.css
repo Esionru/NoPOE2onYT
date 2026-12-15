@@ -35,21 +35,21 @@ body {
 }
 
 .app {
-  padding: 16px;
+  padding: 12px 14px;
 }
 
 .header {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .logo {
   display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
@@ -98,7 +98,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: var(--muted);
   font-size: 11px;
 }
@@ -125,14 +125,14 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 13px 14px;
+  padding: 9px 12px;
   border: 1px solid var(--panel-border);
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--panel);
 }
 
 .toggle-card-secondary {
-  margin-top: 10px;
+  margin-top: 7px;
 }
 
 .toggle-copy {
@@ -206,10 +206,10 @@ h1 {
 }
 
 .stats {
-  margin: 12px 0;
-  padding: 16px 14px 15px;
+  margin: 8px 0;
+  padding: 10px 12px 9px;
   border: 1px solid var(--panel-border);
-  border-radius: 14px;
+  border-radius: 13px;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 60%),
     var(--panel);
@@ -217,7 +217,7 @@ h1 {
 }
 
 .stats-number {
-  font-size: 42px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -225,7 +225,7 @@ h1 {
 }
 
 .stats-label {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 0.035em;
@@ -234,7 +234,7 @@ h1 {
 
 .rescan {
   width: 100%;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.055);
@@ -266,8 +266,8 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  margin-top: 10px;
-  padding: 10px 12px;
+  margin-top: 8px;
+  padding: 8px 12px;
   border: 1px solid var(--panel-border);
   border-radius: 11px;
   background: var(--panel);
@@ -303,8 +303,8 @@ h1 {
 
 .custom-link {
   display: block;
-  margin: 6px auto 0;
-  padding: 4px 6px;
+  margin: 3px auto 0;
+  padding: 3px 6px;
   border: 0;
   background: transparent;
   color: #85878f;
@@ -327,10 +327,10 @@ h1 {
 }
 
 .note {
-  margin: 14px 2px 0;
+  margin: 8px 2px 0;
   color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.55;
+  font-size: 10.5px;
+  line-height: 1.45;
 }
 
 .note strong {
@@ -342,8 +342,8 @@ h1 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   color: #73757d;
   font-size: 10.5px;
