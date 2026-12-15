@@ -136,9 +136,6 @@
     '.ytmBadgeAndBylineRendererItemByline',
   ].join(',');
 
-  const MAX_DEEP_SCANS_PER_PAGE = 20;
-  const MAX_FEED_DEEP_SCANS_PER_PAGE = 16;
-
   let enabled = true;
   let deepScanEnabled = true;
   let homeGridOnly = true;
@@ -150,7 +147,6 @@
   let fullScanRequested = false;
   let lastReportedCount = -1;
   let deepScanTimer = 0;
-  let deepScanCount = 0;
   const deepScanRequested = new Set();
   const metadataVerdicts = new Map();
   const cardsByVideoId = new Map();
@@ -890,43 +886,6 @@
     reportCount(enabled ? countHidden() : 0, force);
   }
 
-  function pageHasPoeCards() {
-    const pattern = /(?:path\s*of\s*exile|\bpoe\b|\bexile\b|изгнанник|поэ|пое)/i;
-
-    for (const el of document.querySelectorAll(CARD_SELECTOR)) {
-      if (el.matches(GAME_CARD_SELECTOR)) continue;
-      if (pattern.test(cleanText(el.textContent))) return true;
-    }
-
-    return false;
-  }
-
-  function isPoeContextPage() {
-    try {
-      const url = new URL(location.href);
-      const query = (url.searchParams.get('search_query') || '').toLowerCase();
-      const poePattern = /(?:path\s*of\s*exile|\bpoe\b|\bexile\b|изгнанник|поэ|пое)/;
-
-      if (url.pathname === '/results') {
-        if (poePattern.test(query)) return true;
-        // A search for a creator name may contain no "poe" while most of the
-        // results are still PoE videos. In that case the cards give context.
-        if (pageHasPoeCards()) return true;
-      }
-
-      // Watch pages are excluded: their related videos usually have explicit
-      // titles, and deep-scanning them would fetch too much unrelated data.
-      if (url.pathname !== '/watch') {
-        const title = document.title.toLowerCase();
-        if (poePattern.test(title)) return true;
-      }
-    } catch (_) {
-      // Ignore malformed page URLs.
-    }
-
-    return false;
-  }
-
   function isNearViewport(el) {
     const rect = el.getBoundingClientRect();
     const height = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -972,13 +931,7 @@
   function runDeepScan() {
     if (!enabled || !deepScanEnabled) return;
 
-    const maxScans = isPoeContextPage()
-      ? MAX_DEEP_SCANS_PER_PAGE
-      : MAX_FEED_DEEP_SCANS_PER_PAGE;
-    if (deepScanCount >= maxScans) return;
-
     for (const el of collectTargets()) {
-      if (deepScanCount >= maxScans) break;
       if (el.matches(GAME_CARD_SELECTOR)) continue;
       if (el.getAttribute(HIDDEN_ATTR) === HIDDEN_VALUE) continue;
       if (!isNearViewport(el)) continue;
@@ -998,7 +951,6 @@
       if (description && detector.hasPoe1(description)) continue;
 
       deepScanRequested.add(videoId);
-      deepScanCount += 1;
       requestVideoVerdict(videoId);
     }
   }
@@ -1013,7 +965,6 @@
   }
 
   function resetDeepScanBudget() {
-    deepScanCount = 0;
     deepScanRequested.clear();
   }
 
@@ -1226,7 +1177,6 @@
     deepScanRequested.clear();
     watchVerdictRequested.clear();
     revealedWatchVideos.clear();
-    deepScanCount = 0;
     textCache = new WeakMap();
 
     if (watchBlock) clearWatchBlock({ resume: true });

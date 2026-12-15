@@ -52,6 +52,38 @@
       </ytd-rich-grid-renderer>
     </ytd-browse>
 
+    <ytd-browse page-subtype="subscriptions">
+      <ytd-rich-grid-renderer>
+        <div id="contents">
+          <ytd-rich-section-renderer id="subs-section-shelf">
+            <ytd-rich-shelf-renderer id="subs-rich-shelf"></ytd-rich-shelf-renderer>
+          </ytd-rich-section-renderer>
+          <ytd-rich-item-renderer id="subs-shelf-card" is-shelf-item="true">
+            <h3><a id="video-title">Subscriptions shelf video</a></h3>
+          </ytd-rich-item-renderer>
+          <yt-new-shelf-view-model id="subs-new-shelf">
+            <p>Most relevant</p>
+          </yt-new-shelf-view-model>
+          <ytd-rich-item-renderer id="subs-main-card">
+            <h3><a id="video-title">Subscriptions main video</a></h3>
+          </ytd-rich-item-renderer>
+        </div>
+      </ytd-rich-grid-renderer>
+    </ytd-browse>
+
+    <div id="subs-alt">
+      <ytd-rich-grid-renderer page-subtype="subscriptions">
+        <div id="contents">
+          <yt-new-shelf-view-model id="subs-alt-shelf">
+            <p>Subscriptions alt shelf</p>
+          </yt-new-shelf-view-model>
+          <ytd-rich-item-renderer id="subs-alt-card">
+            <h3><a id="video-title">Subscriptions alt video</a></h3>
+          </ytd-rich-item-renderer>
+        </div>
+      </ytd-rich-grid-renderer>
+    </div>
+
     <ytd-browse page-subtype="channels">
       <ytd-rich-grid-renderer>
         <div id="contents">

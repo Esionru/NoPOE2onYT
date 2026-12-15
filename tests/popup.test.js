@@ -17,7 +17,7 @@
   async function run() {
     await wait(200);
 
-    check('version', byId('version').textContent === '1.6.0', byId('version').textContent);
+    check('version', byId('version').textContent === '1.6.1', byId('version').textContent);
     check('initial count', byId('hidden-count').textContent === '5', byId('hidden-count').textContent);
     check('initial label', byId('stats-label').textContent === 'скрыто на этой странице', byId('stats-label').textContent);
     check('rescan enabled', byId('rescan').disabled === false);

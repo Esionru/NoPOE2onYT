@@ -3,9 +3,19 @@
   display: none !important;
 }
 
-/* "Main grid only" mode: hide Home shelves (including the new grouped
-   shelves and their "Show more" control) and keep only regular video cards. */
-html.nopoe2-home-grid-only ytd-browse[page-subtype="home"] :is(
+/* "Main grid only" mode: hide Home and Subscriptions shelves (including the
+   new grouped shelves and their "Show more" control) and keep only regular
+   video cards from the main grid. */
+html.nopoe2-home-grid-only :is(ytd-browse, ytd-two-column-browse-results-renderer, ytd-rich-grid-renderer)[page-subtype="home"] :is(
+  ytd-rich-section-renderer,
+  ytd-rich-shelf-renderer,
+  ytd-reel-shelf-renderer,
+  ytd-shelf-renderer,
+  grid-shelf-view-model,
+  yt-shelf-view-model,
+  ytd-rich-item-renderer[is-shelf-item]
+),
+html.nopoe2-home-grid-only :is(ytd-browse, ytd-two-column-browse-results-renderer, ytd-rich-grid-renderer)[page-subtype="subscriptions"] :is(
   ytd-rich-section-renderer,
   ytd-rich-shelf-renderer,
   ytd-reel-shelf-renderer,
@@ -17,7 +27,10 @@ html.nopoe2-home-grid-only ytd-browse[page-subtype="home"] :is(
   display: none !important;
 }
 
-html.nopoe2-home-grid-only ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row):not(ytd-continuation-item-renderer):not(ytd-message-renderer) {
+html.nopoe2-home-grid-only :is(ytd-browse, ytd-two-column-browse-results-renderer)[page-subtype="home"] ytd-rich-grid-renderer > #contents > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row):not(ytd-continuation-item-renderer):not(ytd-message-renderer),
+html.nopoe2-home-grid-only :is(ytd-browse, ytd-two-column-browse-results-renderer)[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row):not(ytd-continuation-item-renderer):not(ytd-message-renderer),
+html.nopoe2-home-grid-only ytd-rich-grid-renderer[page-subtype="home"] > #contents > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row):not(ytd-continuation-item-renderer):not(ytd-message-renderer),
+html.nopoe2-home-grid-only ytd-rich-grid-renderer[page-subtype="subscriptions"] > #contents > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row):not(ytd-continuation-item-renderer):not(ytd-message-renderer) {
   display: none !important;
 }
 

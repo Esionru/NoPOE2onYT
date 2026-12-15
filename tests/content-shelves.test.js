@@ -29,6 +29,13 @@
     check('shelf view model hidden', display('shelf-view-model') === 'none', display('shelf-view-model'));
     check('main grid card visible', display('main-card') === 'block', display('main-card'));
     check('loader visible', display('loader') === 'block', display('loader'));
+    check('subscriptions section shelf hidden', display('subs-section-shelf') === 'none', display('subs-section-shelf'));
+    check('subscriptions rich shelf hidden', display('subs-rich-shelf') === 'none', display('subs-rich-shelf'));
+    check('subscriptions shelf card hidden', display('subs-shelf-card') === 'none', display('subs-shelf-card'));
+    check('subscriptions new shelf hidden', display('subs-new-shelf') === 'none', display('subs-new-shelf'));
+    check('subscriptions main card visible', display('subs-main-card') === 'block', display('subs-main-card'));
+    check('subscriptions alt shelf hidden', display('subs-alt-shelf') === 'none', display('subs-alt-shelf'));
+    check('subscriptions alt card visible', display('subs-alt-card') === 'block', display('subs-alt-card'));
     check('channel shelf stays visible', display('channel-shelf') === 'block', display('channel-shelf'));
     check('channel card stays visible', display('channel-card') === 'block', display('channel-card'));
 
@@ -38,6 +45,8 @@
     check('shelf visible when option is off', display('section-shelf') === 'block', display('section-shelf'));
     check('new shelf visible when option is off', display('new-shelf') === 'block', display('new-shelf'));
     check('main card stays visible when option is off', display('main-card') === 'block', display('main-card'));
+    check('subscriptions shelf visible when option is off', display('subs-section-shelf') === 'block', display('subs-section-shelf'));
+    check('subscriptions alt shelf visible when option is off', display('subs-alt-shelf') === 'block', display('subs-alt-shelf'));
 
     globalThis.__test.setHomeGridOnly(true);
     await wait(150);

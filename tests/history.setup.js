@@ -33,7 +33,7 @@
   globalThis.chrome = {
     runtime: {
       getManifest() {
-        return { version: '1.6.0' };
+        return { version: '1.6.1' };
       },
     },
     storage: {

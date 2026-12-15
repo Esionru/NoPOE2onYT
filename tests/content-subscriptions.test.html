@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>YouTube</title>
+    <style>
+      body { font-family: sans-serif; padding: 8px; margin: 0; }
+      #contents { display: flex; flex-wrap: wrap; gap: 4px; }
+      ytd-rich-item-renderer.sub-card {
+        display: block;
+        width: 18%;
+        height: 30px;
+        overflow: hidden;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+      }
+      [data-nopoe2-hidden="1"] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <pre id="results">running</pre>
+    <pre id="details"></pre>
+
+    <ytd-browse page-subtype="subscriptions">
+      <ytd-rich-grid-renderer page-subtype="subscriptions">
+        <div id="contents">
+          <ytd-rich-item-renderer class="sub-card" id="card-01">
+            <a href="/watch?v=subcard01"><img src="https://i.ytimg.com/vi/subcard01/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 1</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel One</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-02">
+            <a href="/watch?v=subcard02"><img src="https://i.ytimg.com/vi/subcard02/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 2</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Two</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-03">
+            <a href="/watch?v=subcard03"><img src="https://i.ytimg.com/vi/subcard03/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 3</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Three</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-04">
+            <a href="/watch?v=subcard04"><img src="https://i.ytimg.com/vi/subcard04/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 4</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Four</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-05">
+            <a href="/watch?v=subcard05"><img src="https://i.ytimg.com/vi/subcard05/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 5</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Five</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-06">
+            <a href="/watch?v=subcard06"><img src="https://i.ytimg.com/vi/subcard06/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 6</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Six</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-07">
+            <a href="/watch?v=subcard07"><img src="https://i.ytimg.com/vi/subcard07/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 7</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Seven</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-08">
+            <a href="/watch?v=subcard08"><img src="https://i.ytimg.com/vi/subcard08/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 8</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Eight</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-09">
+            <a href="/watch?v=subcard09"><img src="https://i.ytimg.com/vi/subcard09/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 9</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Nine</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-10">
+            <a href="/watch?v=subcard10"><img src="https://i.ytimg.com/vi/subcard10/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 10</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Ten</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-11">
+            <a href="/watch?v=subcard11"><img src="https://i.ytimg.com/vi/subcard11/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 11</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Eleven</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-12">
+            <a href="/watch?v=subcard12"><img src="https://i.ytimg.com/vi/subcard12/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 12</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Twelve</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-13">
+            <a href="/watch?v=subcard13"><img src="https://i.ytimg.com/vi/subcard13/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 13</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Thirteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-14">
+            <a href="/watch?v=subcard14"><img src="https://i.ytimg.com/vi/subcard14/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 14</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Fourteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-15">
+            <a href="/watch?v=subcard15"><img src="https://i.ytimg.com/vi/subcard15/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 15</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Fifteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-16">
+            <a href="/watch?v=subcard16"><img src="https://i.ytimg.com/vi/subcard16/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 16</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Sixteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-17">
+            <a href="/watch?v=subcard17"><img src="https://i.ytimg.com/vi/subcard17/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 17</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Seventeen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-18">
+            <a href="/watch?v=subcard18"><img src="https://i.ytimg.com/vi/subcard18/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 18</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Eighteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-19">
+            <a href="/watch?v=subcard19"><img src="https://i.ytimg.com/vi/subcard19/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 19</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Nineteen</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+          <ytd-rich-item-renderer class="sub-card" id="card-20">
+            <a href="/watch?v=subcard20"><img src="https://i.ytimg.com/vi/subcard20/hqdefault.jpg" alt=""></a>
+            <h3><a id="video-title">Neutral subscription video 20</a></h3>
+            <ytd-channel-name><a id="channel-name">Channel Twenty</a></ytd-channel-name>
+          </ytd-rich-item-renderer>
+        </div>
+      </ytd-rich-grid-renderer>
+    </ytd-browse>
+
+    <script src="content.setup.js"></script>
+    <script src="../i18n.js"></script>
+    <script>
+      globalThis.__test.metadataVerdicts.subcard18 = { hide: true, reason: 'теги' };
+    </script>
+    <script src="../detector.js"></script>
+    <script src="../content.js"></script>
+    <script src="content-subscriptions.test.js"></script>
+  </body>
+</html>

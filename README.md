@@ -44,7 +44,7 @@ PoE2 streams are hidden in feeds, search, recommendations, playlists, and notifi
 4. Click **Load unpacked** and select the folder containing `manifest.json`.
 5. Open or reload YouTube.
 
-A ready-to-install build is available at `dist/nopoe2onyt-1.6.0.zip`. Unpack it and load the resulting folder.
+A ready-to-install build is available at `dist/nopoe2onyt-1.6.1.zip`. Unpack it and load the resulting folder.
 
 After installation or an update, the extension tries to apply itself to already open YouTube tabs. If an old tab still shows PoE2 content, open the extension popup — it will inject the filter into that tab. Reloading YouTube once also works.
 
@@ -56,14 +56,14 @@ The popup lets you:
 
 - enable or disable the filter (synced through Chrome Sync);
 - enable or disable **deep search** (description, tags, game metadata, AI summary);
-- enable or disable **Main grid only** — hides shelves on the YouTube Home page (“New”, “Trending”, and other shelf blocks with a **Show more** button) and leaves only the regular 5-per-row video grid;
+- enable or disable **Main grid only** — hides shelves on the YouTube Home page and Subscriptions feed (“New”, “Trending”, “Most relevant”, and other shelf blocks with a **Show more** button) and leaves only the regular 5-per-row video grid;
 - choose the interface language: **Auto / Russian / English**;
 - open the **custom words and tags** editor;
 - see the number of items hidden on the current page;
 - open and clear the hidden-video history;
 - rescan the current page.
 
-All three toggles are enabled by default. Deep search works in search, on PoE-related pages, in the feed, and on an open video page. In the feed, visible cards are checked in batches of up to 16, so some cards may disappear with a short delay. **Main grid only** applies to the YouTube Home page only and is turned off together with the filter.
+All three toggles are enabled by default. Deep search works in search, on PoE-related pages, in the Home feed, in Subscriptions, and on an open video page. In feeds, visible cards are checked as you scroll, so some cards may disappear with a short delay. **Main grid only** applies to Home and Subscriptions and is turned off together with the filter.
 
 ## Custom words and tags
 
@@ -87,7 +87,7 @@ Choose **Auto**, **Russian**, or **English** in the popup. Auto follows the Chro
 - Ambiguous titles such as “new 1.0 patch” without a game name cannot be reliably classified as PoE2.
 - The algorithm is deliberately conservative with the `PoE2` abbreviation to avoid hiding Pillars of Eternity 2 and other games.
 - YouTube’s AI summary can be wrong. It is used only as an additional signal and does not hide a video with an explicit PoE1 mention.
-- Deep search is not instant: metadata is fetched for visible cards (up to 16 per page) and the open video, then cached. Some newly loaded cards may remain unchecked until the page is reloaded.
+- Deep search is not instant: metadata is fetched for visible cards as you scroll and for the open video, then cached.
 
 ## Privacy
 
@@ -122,7 +122,8 @@ Open the tests directly in Chrome:
 - `tests/content-deep.test.html` — metadata deep search and PoE1 safeguards;
 - `tests/content-feed.test.html` — hiding neutral PoE2 feed cards by metadata;
 - `tests/content-custom.test.html` — custom words, exception priority, and history;
-- `tests/content-shelves.test.html` — **Main grid only**: Home shelves are hidden while the main grid and other pages stay visible;
+- `tests/content-shelves.test.html` — **Main grid only**: Home and Subscriptions shelves are hidden while the main grid and other pages stay visible;
+- `tests/content-subscriptions.test.html` — deep search in Subscriptions finds a PoE2 card even after the first 16 cards;
 - `tests/content-watch.test.html` — blocking an open PoE2 video and the **Show anyway** button;
 - `tests/popup.test.html` — popup logic and toggles;
 - `tests/options.test.html` — saving and clearing custom words and tags;

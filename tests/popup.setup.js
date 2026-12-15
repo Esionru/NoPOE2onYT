@@ -19,7 +19,7 @@
   globalThis.chrome = {
     runtime: {
       getManifest() {
-        return { version: '1.6.0' };
+        return { version: '1.6.1' };
       },
       getURL(path) {
         return `chrome-extension://test-id/${path}`;

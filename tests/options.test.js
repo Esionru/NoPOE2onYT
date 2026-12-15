@@ -17,7 +17,7 @@
     check('loads hide terms', document.getElementById('custom-hide').value === 'chayula');
     check('loads keep terms', document.getElementById('custom-keep').value === 'poe 1');
     check('localizes save button', document.getElementById('save').textContent === 'Сохранить');
-    check('shows version', document.getElementById('version').textContent === '1.6.0');
+    check('shows version', document.getElementById('version').textContent === '1.6.1');
 
     document.getElementById('custom-hide').value = 'Chayula\nmy league\nchayula\n';
     document.getElementById('custom-keep').value = 'PoE 1\nkeep this';
